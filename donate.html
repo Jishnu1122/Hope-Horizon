@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate | Hope Horizon</title>
+  <link rel="icon" href="Favicon.png" type="image/x-icon">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #f1f1f1;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Page transitions */
+    .page {
+      transform: translateX(100%);
+      opacity: 0;
+      animation: slideIn 0.8s ease forwards;
+    }
+    @keyframes slideIn {
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    .slide-out {
+      animation: slideOut 0.6s ease forwards;
+    }
+    @keyframes slideOut {
+      to {
+        transform: translateX(-100%);
+        opacity: 0;
+      }
+    }
+
+    header {
+      width: 100%;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 32, 39, 0.9);
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+    }
+    .logo img { height: 45px; filter: brightness(0) invert(1); }
+    nav a { margin-left: 2rem; text-decoration: none; color: #ddd; transition: 0.3s; }
+    nav a:hover { color: #6dd5ed; }
+
+    .donation-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, #2980b9, #6dd5fa, #ffffff);
+      color: #111;
+    }
+    .donation-section h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .donation-info {
+      background: rgba(255,255,255,0.85);
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      margin-top: 1.5rem;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    .donation-info p { margin: 0.6rem 0; font-size: 1.05rem; }
+    .donation-info strong { color: #2980b9; }
+
+    footer {
+      background: #0f2027;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <div class="logo">
+        <a href="index.html" class="transition-link">
+          <img src="https://see.fontimg.com/api/rf5/rg9Rx/YmY1M2RjMTM1MTBhNGY0NGE5MDNkN2Y1OWMyMjUzMzMudHRm/SG9wZSBIb3Jpem9u/ananda-black-personal-use-regular.png?r=fs&h=81&w=1250&fg=ffffff&bg=FFFFFF&tb=1&s=65" alt="Hope Horizon Logo">
+        </a>
+      </div>
+      <nav>
+        <a href="index.html" class="transition-link">Home</a>
+        <a href="index.html#about" class="transition-link">About</a>
+        <a href="index.html#mission" class="transition-link">Mission</a>
+        <a href="donate.html" class="transition-link">Donate</a>
+        <a href="index.html#contact" class="transition-link">Contact</a>
+      </nav>
+    </header>
+
+    <section class="donation-section">
+      <h1>Support Hope Horizon</h1>
+      <p>Your contribution helps children’s hospitals, families, and programs that bring healing and hope. Choose your preferred way to give:</p>
+
+      <div class="donation-info">
+        <p><strong>PayPal:</strong> paypal.me/hopehorizon</p>
+        <p><strong>CashApp:</strong>$JishnuChaudhari</p>
+      </div>
+
+      <div class="donation-info">
+        <p><strong>Email:</strong>Jishnu.Chaudhari</p>
+        <p><strong>Phone:</strong>+1-(317)-666-0373</p>
+        <p><strong>Address:</strong>4011 Spring Garden St, Fort Mill, SC, 29715</p>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 Hope Horizon. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.transition-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const page = document.querySelector('.page');
+        page.classList.add('slide-out');
+        setTimeout(() => {
+          window.location = this.href;
+        }, 600);
+      });
+    });
+  </script>
+</body>
+</html>

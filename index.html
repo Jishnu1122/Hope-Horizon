@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hope Horizon</title>
+  <link rel="icon" href="Favicon.png" type="image/x-icon">
+
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #f1f1f1;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 32, 39, 0.9);
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+    }
+    .logo img {
+      height: 45px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1); /* white logo */
+    }
+    nav a {
+      margin-left: 2rem;
+      text-decoration: none;
+      color: #ddd;
+      transition: color 0.3s;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: #6dd5ed;
+    }
+    .donate-btn {
+      background: #6dd5ed;
+      color: #0f2027;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      font-weight: bold;
+      text-decoration: none;
+      margin-left: 2rem;
+      border: 2px solid black;
+      transition: background 0.3s;
+    }
+    .donate-btn:hover {
+      background: #2193b0;
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+    .hero button {
+      background: #6dd5ed;
+      color: #0f2027;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    border: 2px solid black;
+    }
+    .hero button:hover {
+      background: #2193b0;
+      color: #fff;
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #about { background: linear-gradient(135deg, #2c5364, #203a43, #0f2027); }
+    #mission { background: linear-gradient(135deg, #1f4037, #99f2c8); color: #111; }
+    #donate { background: linear-gradient(135deg, #2980b9, #6dd5fa, #ffffff); color: #111; }
+    #contact { background: linear-gradient(135deg, #373b44, #4286f4); }
+
+    section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    section p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin-bottom: 2rem;
+    }
+    section button {
+      background: #6dd5ed;
+      border: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 20px;
+      color: #111;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    section button:hover {
+      background: #2193b0;
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f2027;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    /* Mobile */
+    @media(max-width: 768px) {
+      nav { display: none; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <a href="https://www.fontspace.com/category/calligraphy">
+        <img src="https://see.fontimg.com/api/rf5/rg9Rx/YmY1M2RjMTM1MTBhNGY0NGE5MDNkN2Y1OWMyMjUzMzMudHRm/SG9wZSBIb3Jpem9u/ananda-black-personal-use-regular.png?r=fs&h=81&w=1250&fg=000000&bg=FFFFFF&tb=1&s=65" alt="Hope Horizon Logo">
+      </a>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#mission">Mission</a>
+      <a href="#donate">Donate</a>
+      <a href="#contact">Contact</a>
+      <a href="#donate" class="donate-btn">Donate</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero visible">
+    <h1>Together We Create Brighter Futures</h1>
+    <p>Hope Horizon unites communities to support children’s hospitals with compassion, strength, and generosity. Every step you take with us makes an impact in a child’s life. Together, we believe in creating brighter tomorrows for children facing illness and their families. Through donations, events, and volunteer efforts, we provide vital resources that bring comfort, healing, and hope. Our mission extends beyond financial support—we strive to build meaningful connections that remind children and parents they are never alone. With your help, we can turn challenges into opportunities, struggles into courage, and hope into a lasting horizon of possibility.</p>
+    <button onclick="window.location.href='donate.html'">
+      Donate Now
+    </button>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Hope Horizon was founded with a single goal: to bring light to children who are facing difficult health challenges. We partner with hospitals to provide essential medical equipment, fund life-saving treatments, and support families in their most challenging moments.</p>
+    <p>By uniting hearts and minds, Hope Horizon has become a symbol of resilience and kindness. Together, we create safe spaces for children and families while providing the resources they need to heal and thrive.</p>
+    <p>We believe that true change starts with compassion, and that every act of giving creates ripples of hope that touch lives far beyond what we can see.</p>
+  </section>
+
+  <!-- Mission -->
+  <section id="mission">
+    <h2>Our Mission</h2>
+    <p>Our mission is to ensure that no child feels alone in their battle for health. From financing advanced medical technologies to sponsoring emotional support programs, we are dedicated to creating a healthier tomorrow.</p>
+    <p>We believe that every child deserves access to quality healthcare, love, and a chance to dream. Our mission goes beyond hospitals—we work to build resilient communities that lift children and families up, offering hope that lasts a lifetime.</p>
+    <p>Through partnerships with medical experts, educators, and volunteers, we extend our reach into schools and neighborhoods, making healthcare education and preventative care accessible to families in need.</p>
+    <p>We aim to break down barriers and ensure that hope, healing, and opportunity are available to every child, no matter where they come from or what challenges they face.</p>
+  </section>
+
+  <!-- Donate -->
+  <section id="donate">
+    <h2>Donate</h2>
+    <p>Your support is the heartbeat of Hope Horizon. Whether it’s a one-time gift or a monthly commitment, your donation goes directly to children’s hospitals to fund treatments, research, and family programs.</p>
+    <p>When you donate, you’re not just giving money—you’re giving children the chance to laugh, play, and live fully. Your generosity fuels progress, creates brighter futures, and gives families the strength to face tomorrow with courage.</p>
+    <p>Every dollar helps provide critical resources like medications, therapy sessions, and hospital playrooms that bring joy and comfort during difficult times. With your help, we can continue expanding these vital services.</p>
+    <p>Together, we are building a legacy of love and compassion that will inspire future generations to continue the mission of care and support.</p>
+    <button style="border: 2px solid black;" onclick="window.location.href='donate.html'">Contribute</button>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>We’d love to hear from you! Reach out with questions, partnership opportunities, or to learn more about how you can get involved.</p>
+    <p>Our team is dedicated to working side-by-side with compassionate people like you. Together, we can find new ways to make a positive impact for children in need.</p>
+    <p>Whether you are an individual looking to volunteer, a business seeking partnership opportunities, or a supporter with new ideas, we welcome your voice and collaboration.</p>
+    <p>By connecting with us, you become part of a family of changemakers working toward a brighter, healthier future. Organization led by Jishnu Chaudhari.
+    <br><br>Email: <a href="mailto:jishnu.chaudhari@gmail.com" style="color:#fff;">Jishnu.Chaudhari@gmail.com</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Hope Horizon. All rights reserved.
+  </footer>
+
+  <!-- Smooth Scroll Animations -->
+  <script>
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => {
+      if (!section.classList.contains("hero")) {
+        observer.observe(section);
+      }
+    });
+
+    
+  </script>
+
+</body>
+</html>
